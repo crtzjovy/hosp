@@ -11,10 +11,13 @@ jobs:
       - run: xcodegen generate
       - run: >
           xcodebuild -project HospitalApp.xcodeproj -scheme HospitalApp
-          -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+          -sdk iphoneos -destination 'generic/platform=iOS'
           -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-      - run: cd build/Build/Products/Debug-iphonesimulator && zip -r "$GITHUB_WORKSPACE/HospitalApp-simulator.zip" HospitalApp.app
+      - run: |
+          mkdir Payload
+          cp -R build/Build/Products/Debug-iphoneos/HospitalApp.app Payload/
+          zip -r HospitalApp.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: HospitalApp-simulator
-          path: HospitalApp-simulator.zip
+          name: HospitalApp-ipa
+          path: HospitalApp.ipa
